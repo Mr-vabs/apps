@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  Made by Vaibhav, with help from Vanshika, Atul and Anshika. Thank you all!
+  Change the name, song or message in CONFIG (bottom of this file),
+  or open the page as  Aastha.html?name=Someone
+-->
+<style>
+:root{--night:#150d2b;--plum:#2b1450;--rose:#ff7aa8;--gold:#ffd27a;--cream:#fff4e0;--mint:#7af0d0;
+  --glass:rgba(255,244,224,.12);--font-d:'Monoton',cursive;--font-b:'Kalam',cursive}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--cream);font-family:var(--font-b)}
+body{background:radial-gradient(120% 90% at 50% 0%,#4a1f7a 0%,var(--plum) 45%,var(--night) 100%)}
+#sky{position:fixed;inset:0;z-index:0}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
+#dim{position:fixed;inset:0;z-index:4;background:#05020e;opacity:0;pointer-events:none;transition:opacity .6s}
+#dim.on{opacity:.82}
+
+.stage{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center;
+  opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.stage.on{opacity:1;visibility:visible}
+
+h1{font-family:var(--font-d);font-weight:400;font-size:clamp(34px,10vw,64px);line-height:1.15;color:var(--gold);
+  text-shadow:0 0 18px rgba(255,210,122,.55)}
+.name{font-size:clamp(28px,8vw,44px);font-weight:700;color:var(--rose);margin-top:4px}
+.sub{font-size:clamp(18px,4.6vw,24px);max-width:30ch;margin:14px auto 22px;line-height:1.4;opacity:.92}
+
+button{font:700 clamp(18px,4.6vw,21px)/1 var(--font-b);color:#2a0f3d;background:var(--gold);border:0;border-radius:999px;
+  padding:14px 30px;min-height:48px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+button:active{transform:scale(.96)}
+button.ghost{background:transparent;color:var(--cream);box-shadow:none;border:2px solid rgba(255,244,224,.4);padding:10px 22px;min-height:44px;font-size:18px}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* gate */
+#gate .gift{font-size:84px;filter:drop-shadow(0 0 22px rgba(255,122,168,.6));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+
+/* cake */
+#cakeWrap{width:min(78vw,340px);margin-bottom:6px;cursor:pointer}
+#cake{width:100%;height:auto;display:block;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .18s infinite alternate;transform:scaleY(var(--lvl,1))}
+.flame.f2{animation-duration:.23s}.flame.f3{animation-duration:.15s}
+@keyframes flick{from{transform:scale(.92,var(--lvl,1)) rotate(-3deg)}to{transform:scale(1.06,calc(var(--lvl,1)*1.1)) rotate(3deg)}}
+.glow{animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.55}}
+.out .flame,.out .glow{display:none}
+.smoke{opacity:0}
+.out .smoke{animation:rise 2.2s ease-out forwards}
+@keyframes rise{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px) scale(1.6)}}
+#hint{min-height:2.6em;font-size:clamp(18px,4.6vw,23px);margin:6px 0 14px;max-width:28ch;line-height:1.3}
+#meter{width:min(60vw,220px);height:6px;border-radius:6px;background:var(--glass);overflow:hidden;margin-bottom:16px;visibility:hidden}
+#meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold))}
+
+/* cards */
+.card{width:min(92vw,520px);max-height:70dvh;overflow:auto;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,244,224,.25);border-radius:22px;padding:clamp(20px,5vw,32px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);text-align:left;font-size:clamp(19px,4.8vw,24px);line-height:1.55}
+.card h2{font-family:var(--font-d);font-weight:400;font-size:clamp(22px,6vw,30px);color:var(--gold);text-align:center;margin-bottom:12px}
+.card .caret::after{content:"";display:inline-block;width:2px;height:1em;background:var(--rose);margin-left:3px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sk{font-size:clamp(20px,5.2vw,26px);line-height:1.7;color:var(--cream);text-align:center}
+.mean{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,244,224,.3);font-size:clamp(16px,4.2vw,19px);opacity:.88;text-align:left}
+.nav{margin-top:20px}
+.dots{display:flex;gap:8px;margin-bottom:14px}
+.dots b{width:9px;height:9px;border-radius:50%;background:rgba(255,244,224,.3);transition:.3s}
+.dots b.on{background:var(--gold);transform:scale(1.3)}
+
+#music{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:20;width:48px;height:48px;padding:0;font-size:22px;
+  background:var(--glass);color:var(--cream);border:1px solid rgba(255,244,224,.3);display:none}
+#music.show{display:block}
+footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0;z-index:3;text-align:center;font-size:14px;opacity:.55;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="dim"></div>
+<button id="music" aria-label="Pause music" title="Music on/off">&#9835;</button>
+
+<audio id="song" loop preload="auto"></audio>
+
+<!-- 1. Gate: first tap = permission for music -->
+<section class="stage on" id="gate">
+  <div class="gift" aria-hidden="true">&#127873;</div>
+  <h1 id="gateTitle">Surprise!</h1>
+  <p class="sub">Something is waiting for <span class="nm"></span>. Turn your sound on.</p>
+  <button id="openBtn">Open it</button>
+</section>
+
+<!-- 2. Cake + blow -->
+<section class="stage" id="cakeStage">
+  <div id="cakeWrap" role="button" tabindex="0" aria-label="Blow out the candles">
+    <svg id="cake" viewBox="0 0 300 290" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ec0"/><stop offset="1" stop-color="#e0568a"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset="1" stop-color="#f3b95f"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a2a"/><stop offset="1" stop-color="#4f2410"/></linearGradient>
+        <radialGradient id="gl"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="268" rx="138" ry="16" fill="#f4e7ff" opacity=".9"/>
+      <rect x="28" y="196" width="244" height="68" rx="10" fill="url(#g3)"/>
+      <path d="M28 206q20 16 40 0t40 0 40 0 40 0 40 0 44 0v-10H28z" fill="#fff4e0"/>
+      <rect x="58" y="138" width="184" height="62" rx="10" fill="url(#g2)"/>
+      <path d="M58 148q15 14 30 0t30 0 30 0 30 0 30 0 34 0v-10H58z" fill="#fff4e0"/>
+      <rect x="88" y="84" width="124" height="58" rx="10" fill="url(#g1)"/>
+      <path d="M88 94q13 12 26 0t26 0 26 0 26 0 18 0V84H88z" fill="#fff4e0"/>
+      <circle cx="62" cy="230" r="5" fill="#ffd27a"/><circle cx="104" cy="238" r="5" fill="#ff7aa8"/><circle cx="150" cy="230" r="5" fill="#7af0d0"/>
+      <circle cx="196" cy="238" r="5" fill="#ff7aa8"/><circle cx="238" cy="230" r="5" fill="#ffd27a"/>
+      <g id="candles">
+        <g transform="translate(112 0)"><rect x="-4" y="46" width="8" height="38" rx="3" fill="#7af0d0"/><rect x="-4" y="54" width="8" height="5" fill="#fff" opacity=".6"/>
+          <ellipse class="glow" cx="0" cy="34" rx="26" ry="30" fill="url(#gl)"/>
+          <path class="flame" d="M0 20c8 8 8 18 0 26-8-8-8-18 0-26z" fill="#ffcb05"/><path class="flame f2" d="M0 30c4 4 4 10 0 14-4-4-4-10 0-14z" fill="#ff7a2a"/>
+          <path class="smoke" d="M0 40q-8-10 0-18t0-16" stroke="#cfc6e0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(150 0)"><rect x="-4" y="40" width="8" height="44" rx="3" fill="#ffd27a"/><rect x="-4" y="50" width="8" height="5" fill="#fff" opacity=".6"/>
+          <ellipse class="glow" cx="0" cy="28" rx="26" ry="30" fill="url(#gl)"/>
+          <path class="flame f3" d="M0 14c8 8 8 18 0 26-8-8-8-18 0-26z" fill="#ffcb05"/><path class="flame" d="M0 24c4 4 4 10 0 14-4-4-4-10 0-14z" fill="#ff7a2a"/>
+          <path class="smoke" d="M0 34q-8-10 0-18t0-16" stroke="#cfc6e0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(188 0)"><rect x="-4" y="46" width="8" height="38" rx="3" fill="#ff7aa8"/><rect x="-4" y="54" width="8" height="5" fill="#fff" opacity=".6"/>
+          <ellipse class="glow" cx="0" cy="34" rx="26" ry="30" fill="url(#gl)"/>
+          <path class="flame f2" d="M0 20c8 8 8 18 0 26-8-8-8-18 0-26z" fill="#ffcb05"/><path class="flame f3" d="M0 30c4 4 4 10 0 14-4-4-4-10 0-14z" fill="#ff7a2a"/>
+          <path class="smoke" d="M0 40q-8-10 0-18t0-16" stroke="#cfc6e0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      </g>
+    </svg>
+  </div>
+  <p id="hint">Make a wish. Then blow out the candles.</p>
+  <div id="meter"><i></i></div>
+  <div class="row" id="blowBtns">
+    <button id="micBtn">Blow with mic</button>
+    <button id="tapBtn" class="ghost">Tap candles instead</button>
+  </div>
+</section>
+
+<!-- 3. Celebrate -->
+<section class="stage" id="party">
+  <h1>Happy<br>Birthday</h1>
+  <p class="name nm"></p>
+  <p class="sub">Your wish is on its way. Read what I wrote for you.</p>
+  <button id="readBtn">Read message</button>
+</section>
+
+<!-- 4. Message cards -->
+<section class="stage" id="msg">
+  <div class="dots" id="dots"><b class="on"></b><b></b></div>
+  <div class="card" id="card1" tabindex="0" aria-live="polite">
+    <h2>For <span class="nm"></span></h2>
+    <p id="typed"></p>
+  </div>
+  <div class="card" id="card2" style="display:none">
+    <h2>In Sanskrit</h2>
+    <p class="sk" id="sk"></p>
+    <p class="mean" id="mean"></p>
+  </div>
+  <div class="row nav">
+    <button id="nextBtn">Next</button>
+    <button id="againBtn" class="ghost" style="display:none">Light the candles again</button>
+  </div>
+</section>
+
+<footer id="credit"></footer>
+
+<script>
+/* ===== CONFIG: edit here ===== */
+const CONFIG = {
+  name: "Aastha",
+  song: "../assets/song.mp3", // this file lives in B'day/, so assets/ is one level up. On SoloLearn use a full https:// URL.
+  message: "I may give you any birthday present you ask for, but it will never be enough compared to the present that you are (such a mess) to me. I love myself. Have a rocking birthday. I promise to help you do that. On your birthday, I wish I could go back in time and slap myself every time I hurt you (kidding, I don't wanna do it). I wish you a very Happy Birthday. May God pour all His love and warmth on you. Wishes for your birthday: lots of beer, gifts, party people, love, smiling faces, tears of joy, and many more... Happy birthday!",
+  sanskrit: "प्रिये, जन्मदिवस्य शुभेच्छा:।\nसम्पूर्णमनोरथो भूयाः चिरं च निरामयं जीवे:।\nआनाकम् कुलकीर्तिम् नये:।\nभगवत्सद्गुरुकृपाञ्च सदा लभे:।\nस्वजीवनोपवनम् सद्रूप-प्रतिभा-दयादाक्षिण्य-सदाचार-दानपुण्य-सद्वचन-आदि-पुष्पै: सदा पूरये:।\nमा कस्यचित् दुःखकारणं भूयाः।\nइत्थम् त्वदर्थम् कामये।",
+  meaning: "Dear one, happy birthday. May all your wishes come true and may you live long and healthy. May you bring honour to your family and always receive the blessings of God and your teachers. May the garden of your life always be full of the flowers of talent, kindness, good conduct, generosity and kind words. May you never be the cause of anyone's sorrow. This is what I wish for you.",
+  credit: "Made with help from Vanshika, Atul and Anshika"
+};
+const q = new URLSearchParams(location.search).get("name");
+if (q) CONFIG.name = q.slice(0, 30);
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".nm").forEach(e => e.textContent = CONFIG.name);
+$("#credit").textContent = CONFIG.credit;
+document.title = "Happy Birthday " + CONFIG.name;
+$("#sk").textContent = CONFIG.sanskrit; $("#sk").style.whiteSpace = "pre-line";
+$("#mean").textContent = CONFIG.meaning;
+function show(id){ document.querySelectorAll(".stage").forEach(s => s.classList.toggle("on", s.id === id)); }
+
+/* ===== music ===== */
+const song = $("#song"), musicBtn = $("#music");
+song.src = CONFIG.song; song.volume = .35;
+song.addEventListener("error", () => console.warn("Song not found:", CONFIG.song));
+function setMusicIcon(){ const on = !song.paused; musicBtn.textContent = on ? "\u266B" : "\u{1F507}"; musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music"); }
+musicBtn.onclick = () => { song.paused ? song.play().catch(()=>{}) : song.pause(); setMusicIcon(); };
+function fadeTo(v){ const t = setInterval(() => { const d = v - song.volume; if (Math.abs(d) < .03){ song.volume = v; clearInterval(t); } else song.volume += d * .12; }, 60); }
+
+/* ===== starry sky + confetti + balloons ===== */
+const sky = $("#sky"), sx = sky.getContext("2d"), fx = $("#fx"), fc = fx.getContext("2d");
+let W, H, stars = [];
+function resize(){
+  const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  [sky, fx].forEach(c => { c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; });
+  sx.setTransform(dpr,0,0,dpr,0,0); fc.setTransform(dpr,0,0,dpr,0,0);
+  stars = Array.from({length: Math.round(W * H / 9000)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+.3, p:Math.random()*6}));
+}
+addEventListener("resize", resize); resize();
+const COLORS = ["#ff7aa8","#ffd27a","#7af0d0","#fff4e0","#9d7aff"];
+let confetti = [], balloons = [];
+function burst(x, y, n){
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, s = Math.random() * 9 + 3;
+    confetti.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - 6, w:Math.random()*8+5, h:Math.random()*5+3, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:COLORS[i % COLORS.length], life:1});
+  }
+}
+function rain(n){ for (let i = 0; i < n; i++) confetti.push({x:Math.random()*W, y:-20 - Math.random()*H*.5, vx:(Math.random()-.5)*2, vy:Math.random()*2+1.5, w:Math.random()*8+5, h:Math.random()*5+3, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:COLORS[i % COLORS.length], life:1}); }
+function launchBalloons(n){
+  for (let i = 0; i < n; i++) balloons.push({x:Math.random()*W, y:H + 60 + Math.random()*H*.6, s:Math.random()*14+26, vy:-(Math.random()*.9+.7), ph:Math.random()*6, c:COLORS[i % 4]});
+}
+function drawBalloon(b, t){
+  const x = b.x + Math.sin(t/900 + b.ph) * 18, y = b.y;
+  fc.strokeStyle = "rgba(255,244,224,.5)"; fc.lineWidth = 1.5; fc.beginPath(); fc.moveTo(x, y + b.s*1.2); fc.quadraticCurveTo(x - 8, y + b.s*2.2, x, y + b.s*3); fc.stroke();
+  fc.fillStyle = b.c; fc.beginPath(); fc.ellipse(x, y, b.s*.8, b.s, 0, 0, 7); fc.fill();
+  fc.fillStyle = "rgba(255,255,255,.35)"; fc.beginPath(); fc.ellipse(x - b.s*.28, y - b.s*.35, b.s*.18, b.s*.3, -.5, 0, 7); fc.fill();
+  fc.fillStyle = b.c; fc.beginPath(); fc.moveTo(x, y + b.s); fc.lineTo(x - 5, y + b.s + 8); fc.lineTo(x + 5, y + b.s + 8); fc.fill();
+}
+function loop(t){
+  sx.clearRect(0,0,W,H);
+  for (const s of stars){ sx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t/1400 + s.p)); sx.fillStyle = "#fff4e0"; sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, 7); sx.fill(); }
+  fc.clearRect(0,0,W,H);
+  confetti = confetti.filter(p => p.y < H + 30 && p.life > 0);
+  for (const p of confetti){
+    p.vy += .18; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > H*.8) p.life -= .02;
+    fc.save(); fc.globalAlpha = Math.max(p.life,0); fc.translate(p.x, p.y); fc.rotate(p.r); fc.fillStyle = p.c; fc.fillRect(-p.w/2, -p.h/2, p.w, p.h); fc.restore();
+  }
+  balloons = balloons.filter(b => b.y > -b.s*4);
+  for (const b of balloons){ b.y += b.vy; drawBalloon(b, t); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ===== 1. gate ===== */
+$("#openBtn").onclick = () => {
+  song.play().then(setMusicIcon).catch(() => {});
+  musicBtn.classList.add("show"); setMusicIcon();
+  show("cakeStage"); $("#hint").textContent = "Make a wish. Then blow out the candles.";
+};
+
+/* ===== 2. blow out ===== */
+let blown = false, micStream = null, audioCtx = null;
+function setLevel(v){ document.querySelectorAll(".flame").forEach(f => f.style.setProperty("--lvl", v)); }
+function stopMic(){ if (micStream) micStream.getTracks().forEach(t => t.stop()); if (audioCtx) audioCtx.close(); micStream = audioCtx = null; $("#meter").style.visibility = "hidden"; }
+function blowOut(){
+  if (blown) return; blown = true; stopMic();
+  $("#cake").classList.add("out"); $("#blowBtns").style.display = "none"; $("#hint").textContent = "Wish made.";
+  $("#dim").classList.add("on");
+  setTimeout(() => {
+    $("#dim").classList.remove("on");
+    const r = $("#cake").getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height*.3, reduce ? 40 : 160);
+    if (!reduce){ rain(120); launchBalloons(14); setTimeout(() => burst(W*.2, H*.4, 80), 400); setTimeout(() => burst(W*.8, H*.4, 80), 700); }
+    fadeTo(.9); if (navigator.vibrate) navigator.vibrate([60,40,120]);
+    setTimeout(() => show("party"), 1400);
+  }, 1500);
+}
+$("#cakeWrap").onclick = blowOut;
+$("#cakeWrap").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); blowOut(); } };
+$("#tapBtn").onclick = blowOut;
+
+$("#micBtn").onclick = async () => {
+  const hint = $("#hint");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ hint.textContent = "Mic is not available here. Tap the candles."; return; }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+  } catch (e){ hint.textContent = "Mic is blocked. Tap the candles instead."; return; }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const an = audioCtx.createAnalyser(); an.fftSize = 1024;
+  audioCtx.createMediaStreamSource(micStream).connect(an);
+  const buf = new Uint8Array(an.fftSize);
+  $("#meter").style.visibility = "visible"; $("#micBtn").style.display = "none";
+  hint.textContent = "Quiet for a second, then blow!";
+  let base = 0, n = 0, held = 0; const t0 = performance.now();
+  (function tick(){
+    if (blown || !micStream) return;
+    an.getByteTimeDomainData(buf);
+    let sum = 0; for (let i = 0; i < buf.length; i++){ const v = (buf[i] - 128) / 128; sum += v*v; }
+    const rms = Math.sqrt(sum / buf.length);
+    if (performance.now() - t0 < 900){ base = (base*n + rms) / ++n; }
+    else {
+      const thr = Math.max(.07, base * 3.2), ratio = Math.min(rms / (thr * 1.6), 1);
+      $("#meter i").style.width = (ratio*100) + "%"; setLevel(Math.max(.35, 1 - ratio*.6));
+      if (n === 0 || hint.textContent.startsWith("Quiet")) hint.textContent = "Now blow!";
+      held = rms > thr ? held + 1 : Math.max(0, held - 2);
+      if (held > 18) return blowOut();   // roughly 0.3 s of steady blowing
+    }
+    requestAnimationFrame(tick);
+  })();
+};
+
+/* ===== 3 + 4. message ===== */
+let typing = null;
+function typeText(el, text, done){
+  let i = 0; el.textContent = ""; el.classList.add("caret"); clearInterval(typing);
+  const finish = () => { clearInterval(typing); el.textContent = text; el.classList.remove("caret"); done && done(); };
+  typing = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) finish(); }, reduce ? 1 : 28);
+  $("#card1").onclick = finish;
+}
+$("#readBtn").onclick = () => {
+  show("msg"); $("#card1").style.display = ""; $("#card2").style.display = "none";
+  document.querySelectorAll("#dots b").forEach((d,i) => d.classList.toggle("on", i === 0));
+  $("#nextBtn").style.display = ""; $("#againBtn").style.display = "none";
+  typeText($("#typed"), CONFIG.message);
+};
+$("#nextBtn").onclick = () => {
+  clearInterval(typing); $("#typed").textContent = CONFIG.message; $("#typed").classList.remove("caret");
+  $("#card1").style.display = "none"; $("#card2").style.display = "";
+  document.querySelectorAll("#dots b").forEach((d,i) => d.classList.toggle("on", i === 1));
+  $("#nextBtn").style.display = "none"; $("#againBtn").style.display = "";
+  burst(W/2, H*.35, 50);
+};
+$("#againBtn").onclick = () => {
+  blown = false; $("#cake").classList.remove("out"); setLevel(1); fadeTo(.35);
+  $("#blowBtns").style.display = ""; $("#micBtn").style.display = ""; $("#hint").textContent = "Make another wish. Then blow out the candles.";
+  show("cakeStage");
+};
+</script>
+</body>
+</html>
