@@ -20,7 +20,7 @@ Go through listed links for deployment,
 
 - [Annu](https://mr-vabs.github.io/apps/B'day/Annu.html)
 - [Aastha](https://mr-vabs.github.io/apps/B'day/Aastha.html)
-- - [Aastha v2026](https://mr-vabs.github.io/apps/B'day/Aastha_2026.html)
+- [Aastha v2026](https://mr-vabs.github.io/apps/B'day/Aastha_2026.html)
 - [Zombie](https://mr-vabs.github.io/apps/B'day/Zombie.html)
 
 ### Challenges
