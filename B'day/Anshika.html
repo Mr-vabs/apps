@@ -178,18 +178,24 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
   display:grid;grid-template-columns:repeat(4, minmax(62px, 84px));gap:10px;
   margin:6px 0 18px;transform:translateZ(28px);
 }
-.t-box{
-  background:var(--glass-strong);border:1px solid var(--border);border-radius:18px;padding:14px 6px;
-  box-shadow:0 10px 24px rgba(244, 63, 94, 0.1);
+.fu{display:flex;flex-direction:column;align-items:center}
+.fu small{display:block;font-family:var(--font-m);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0f766e;margin-top:8px}
+/* Flip-clock card: top half / bottom half + two leaves that flip */
+.fc{
+  --fh:clamp(66px,18vw,86px);
+  position:relative;width:100%;height:var(--fh);perspective:420px;
+  font-family:var(--font-m);font-weight:700;font-size:calc(var(--fh) * .56);color:var(--coral);
+  border-radius:14px;box-shadow:0 12px 24px rgba(244,63,94,.16),0 2px 0 rgba(255,255,255,.9) inset;
 }
-.t-box span{
-  display:block;font-family:var(--font-m);font-size:clamp(24px,6.5vw,34px);
-  font-weight:700;color:var(--coral);line-height:1.1;
-}
-.t-box small{
-  display:block;font-family:var(--font-m);font-size:10.5px;font-weight:700;text-transform:uppercase;
-  letter-spacing:.08em;color:#0f766e;margin-top:6px;
-}
+.fc .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc .h span{display:block;height:var(--fh);line-height:var(--fh)}
+.fc .t{top:0;align-items:flex-start;border-radius:14px 14px 0 0;background:linear-gradient(#ffffff,#fff4f5);transform-origin:50% 100%;border:1px solid var(--border);border-bottom:0}
+.fc .b{bottom:0;align-items:flex-end;border-radius:0 0 14px 14px;background:linear-gradient(#ffe9ec,#fffafa);transform-origin:50% 0;border:1px solid var(--border);border-top:0}
+.fc .leaf{visibility:hidden;z-index:2}
+.fc::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:rgba(24,19,38,.16);z-index:3}
+.fc::before{content:"";position:absolute;left:-3px;right:-3px;top:calc(50% - 3px);height:6px;z-index:4;
+  background:radial-gradient(circle at 3px 3px,#f59e0b 2.4px,transparent 3px) left/6px 6px no-repeat,radial-gradient(circle at 3px 3px,#f59e0b 2.4px,transparent 3px) right/6px 6px no-repeat}
 .lock-note{
   font-family:var(--font-m);font-size:11.5px;color:var(--muted);font-weight:600;
   background:rgba(255,255,255,.72);border:1px solid var(--border);
@@ -302,11 +308,26 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
 #cat.hop svg{animation:catHop .5s ease-out}
 @keyframes catHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
 #catSay{
-  position:absolute;left:-6px;top:-14px;font:800 12px/1 var(--font-m);color:#be123c;
+  position:absolute;right:4px;top:-16px;font:800 12px/1 var(--font-m);color:#be123c;
   background:#fff;border:1.5px solid rgba(244,63,94,.35);border-radius:999px;padding:6px 10px;
   opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;white-space:nowrap;
 }
 #catSay.on{opacity:1;transform:none}
+#cat .ear{transform-box:fill-box;transform-origin:50% 100%;animation:catEar 7s infinite}
+#cat .ear.r{animation-delay:2.6s}
+@keyframes catEar{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-9deg)}96%{transform:rotate(3deg)}}
+#cat .sleepEye{display:none}
+#cat.sleep .eye,#cat.sleep .happyEye{display:none}
+#cat.sleep .sleepEye{display:inline}
+#cat.sleep svg{transform-origin:50% 100%;animation:catBreath 3.2s ease-in-out infinite}
+@keyframes catBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
+#cat.shake svg{animation:catShake .55s ease-in-out}
+@keyframes catShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateX(-3px)}40%{transform:rotate(6deg) translateX(3px)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.zzz{position:absolute;left:8px;top:6px;font:800 14px/1 var(--font-m);color:#0f766e;opacity:0;pointer-events:none}
+#cat.sleep .zzz{animation:zz 2.8s ease-in infinite}
+.zzz.z2{animation-delay:.9s!important;left:2px;font-size:11px}
+.zzz.z3{animation-delay:1.8s!important;left:14px;font-size:17px}
+@keyframes zz{0%{opacity:0;transform:translate(0,12px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(-8px,-26px) scale(1.15)}}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -337,15 +358,14 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
 <!-- Cute cat (bottom-right corner). Eyes follow device tilt on phone, mouse on laptop -->
 <div id="cat" aria-hidden="true">
   <span id="catSay">meow~</span>
+  <span class="zzz z1">z</span><span class="zzz z2">z</span><span class="zzz z3">Z</span>
   <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">
     <path class="tail" d="M96 104 C118 102 122 76 108 62" fill="none" stroke="#f59e42" stroke-width="11" stroke-linecap="round"/>
     <path class="tail" d="M96 104 C118 102 122 76 108 62" fill="none" stroke="#d9771e" stroke-width="11" stroke-linecap="round" stroke-dasharray="7 11" opacity=".55"/>
     <ellipse cx="60" cy="114" rx="43" ry="30" fill="#f59e42"/>
     <g id="catHead">
-      <path d="M20 46 L22 8 L53 29 Z" fill="#f59e42"/>
-      <path d="M100 46 L98 8 L67 29 Z" fill="#f59e42"/>
-      <path d="M27 37 L28 17 L44 30 Z" fill="#ffb3c1"/>
-      <path d="M93 37 L92 17 L76 30 Z" fill="#ffb3c1"/>
+      <g class="ear l"><path d="M20 46 L22 8 L53 29 Z" fill="#f59e42"/><path d="M27 37 L28 17 L44 30 Z" fill="#ffb3c1"/></g>
+      <g class="ear r"><path d="M100 46 L98 8 L67 29 Z" fill="#f59e42"/><path d="M93 37 L92 17 L76 30 Z" fill="#ffb3c1"/></g>
       <ellipse cx="60" cy="63" rx="45" ry="38" fill="#f59e42"/>
       <path d="M60 27 L60 40 M50 29 L52 39 M70 29 L68 39" stroke="#d9771e" stroke-width="3.2" stroke-linecap="round"/>
       <path d="M16 60 L27 62 M15 70 L26 69 M104 60 L93 62 M105 70 L94 69" stroke="#d9771e" stroke-width="3.2" stroke-linecap="round"/>
@@ -354,6 +374,7 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
       <ellipse cx="89" cy="75" rx="7" ry="4.5" fill="#ff8fa3" opacity=".5"/>
       <g class="eye l"><ellipse cx="43" cy="60" rx="10" ry="11.5" fill="#fff"/><g id="pupL"><circle cx="43" cy="60" r="6" fill="#1b1530"/><circle cx="45" cy="57.5" r="1.9" fill="#fff"/></g></g>
       <g class="eye r"><ellipse cx="77" cy="60" rx="10" ry="11.5" fill="#fff"/><g id="pupR"><circle cx="77" cy="60" r="6" fill="#1b1530"/><circle cx="79" cy="57.5" r="1.9" fill="#fff"/></g></g>
+      <g class="sleepEye" fill="none" stroke="#1b1530" stroke-width="3.2" stroke-linecap="round"><path d="M33 60 Q43 68 53 60"/><path d="M67 60 Q77 68 87 60"/></g>
       <g class="happyEye" fill="none" stroke="#1b1530" stroke-width="3.4" stroke-linecap="round"><path d="M33 63 Q43 50 53 63"/><path d="M67 63 Q77 50 87 63"/></g>
       <path d="M55 71 Q60 68.5 65 71 Q60 78 55 71 Z" fill="#ff6f8e"/>
       <path d="M60 75 Q57 82 51 79 M60 75 Q63 82 69 79" fill="none" stroke="#8a4a36" stroke-width="2" stroke-linecap="round"/>
@@ -375,10 +396,10 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
     <h1>Not Yet,<br><span class="nm">Anshika</span>!</h1>
     <p class="sub">Unlocks automatically on <strong>4 January at 12:00 AM IST</strong>.</p>
     <div class="timer-grid" aria-live="polite">
-      <div class="t-box"><span id="cd-d">00</span><small>Days</small></div>
-      <div class="t-box"><span id="cd-h">00</span><small>Hours</small></div>
-      <div class="t-box"><span id="cd-m">00</span><small>Mins</small></div>
-      <div class="t-box"><span id="cd-s">00</span><small>Secs</small></div>
+      <div class="fu"><div class="fc" id="fc-d"></div><small>Days</small></div>
+      <div class="fu"><div class="fc" id="fc-h"></div><small>Hours</small></div>
+      <div class="fu"><div class="fc" id="fc-m"></div><small>Mins</small></div>
+      <div class="fu"><div class="fc" id="fc-s"></div><small>Secs</small></div>
     </div>
     <div class="lock-note" id="istClock">Syncing IST clock...</div>
   </div>
@@ -507,7 +528,7 @@ function updateFlow(stepNum) {
 function show(id){
   currentStage = id;
   const catEl = document.getElementById("cat");
-  if (catEl) catEl.classList.toggle("on", id === "gate" || id === "cakeStage" || id === "party");
+  if (catEl) catEl.classList.toggle("on", id === "lockStage" || id === "gate" || id === "cakeStage" || id === "party");
   document.querySelectorAll(".stage").forEach(s => s.classList.toggle("on", s.id === id));
   if (id === "lockStage") updateFlow(0);
   else if (id === "gate") updateFlow(1);
@@ -533,6 +554,32 @@ if (!reduce) {
 }
 
 /* ===== 0. IST Countdown Lock Logic ===== */
+/* Flip-clock engine: only digits that change flip */
+const flips = {};
+["d","h","m","s"].forEach(k => {
+  const el = $("#fc-" + k);
+  el.innerHTML = '<div class="h t"><span>00</span></div><div class="h b"><span>00</span></div><div class="h t leaf"><span>00</span></div><div class="h b leaf"><span>00</span></div>';
+  const [topBase, botBase, leafTop, leafBot] = el.querySelectorAll(".h");
+  flips[k] = { val: null, topBase, botBase, leafTop, leafBot, anims: [] };
+});
+function setFlip(k, val){
+  const f = flips[k]; if (f.val === val) return;
+  const old = f.val; f.val = val;
+  f.anims.forEach(a => a.cancel()); f.anims = [];
+  const put = (el, v) => el.firstChild.textContent = v;
+  if (old === null || reduce || document.hidden){
+    [f.topBase, f.botBase, f.leafTop, f.leafBot].forEach(e => put(e, val));
+    f.leafTop.style.visibility = f.leafBot.style.visibility = "hidden";
+    return;
+  }
+  put(f.botBase, old); put(f.topBase, val); put(f.leafTop, old); put(f.leafBot, val);
+  f.leafTop.style.visibility = f.leafBot.style.visibility = "visible";
+  const a = f.leafTop.animate([{transform:"rotateX(0deg)"},{transform:"rotateX(-90deg)"}], {duration:240, easing:"ease-in", fill:"forwards"});
+  const b = f.leafBot.animate([{transform:"rotateX(90deg)"},{transform:"rotateX(0deg)"}], {duration:260, delay:240, easing:"cubic-bezier(.3,1.4,.5,1)", fill:"both"});
+  f.anims = [a, b];
+  b.onfinish = () => { put(f.botBase, val); f.leafTop.style.visibility = f.leafBot.style.visibility = "hidden"; a.cancel(); b.cancel(); f.anims = []; };
+}
+
 const targetTime = new Date(CONFIG.unlockIST).getTime();
 let unlocked = false;
 
@@ -563,10 +610,11 @@ function checkLock() {
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
 
-  $("#cd-d").textContent = String(d).padStart(2, "0");
-  $("#cd-h").textContent = String(h).padStart(2, "0");
-  $("#cd-m").textContent = String(m).padStart(2, "0");
-  $("#cd-s").textContent = String(s).padStart(2, "0");
+  setFlip("d", String(d).padStart(2, "0"));
+  setFlip("h", String(h).padStart(2, "0"));
+  setFlip("m", String(m).padStart(2, "0"));
+  setFlip("s", String(s).padStart(2, "0"));
+  if (diff <= 10000) { try { catCount(Math.ceil(diff / 1000)); } catch (e) {} }
   $("#istClock").textContent = "Current Time: " + formatISTNow();
 }
 
@@ -1196,11 +1244,23 @@ $("#againBtn").onclick = () => {
 /* ===== Cat: eyes follow phone tilt (gyro) or mouse / finger ===== */
 const catEl = $("#cat"), pupL = $("#pupL"), pupR = $("#pupR"), catHead = $("#catHead"), catSay = $("#catSay");
 let look = { x: 0, y: 0 }, lookCur = { x: 0, y: 0 }, tiltActive = false, beta0 = null;
+let catSleep = false, lastAct = performance.now(), pg = 0, pb = 0, sayT = null, lineIx = 0;
+const LOCK_LINES = ["Abhi nahi! 😼", "4 Jan tak wait!", "Sabr ka phal meetha 🎂", "Peek mat karo 🙈", "Main guard hoon 😼"];
+function catTalk(text, ms){
+  catSay.textContent = text; catSay.classList.add("on");
+  clearTimeout(sayT); sayT = setTimeout(() => catSay.classList.remove("on"), ms || 1300);
+}
+function catAnim(cls){ catEl.classList.remove("hop", "shake"); void catEl.offsetWidth; catEl.classList.add(cls); }
+function wake(){ catSleep = false; catEl.classList.remove("sleep"); }
+function touch(){ lastAct = performance.now(); if (catSleep){ wake(); catTalk("huh? 👀", 1000); } }
+function catCount(n){ catTalk(n + "...", 900); catAnim("hop"); }   // last 10 seconds before unlock
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 function onTilt(e){
   if (e.gamma == null || e.beta == null) return;
   tiltActive = true;
+  if (Math.abs(e.gamma - pg) + Math.abs(e.beta - pb) > 2.5) touch();
+  pg = e.gamma; pb = e.beta;
   if (beta0 === null) beta0 = e.beta;
   beta0 += (e.beta - beta0) * 0.003;                 // slowly re-centres to how the phone is being held
   let g = e.gamma, b = e.beta - beta0;
@@ -1218,6 +1278,7 @@ function askTiltPermission(){      // iPhone needs a tap to allow motion sensors
 }
 
 function onPoint(e){               // laptop mouse (and finger as fallback when no gyro)
+  touch();
   if (tiltActive && e.pointerType !== "mouse") return;
   const r = catEl.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height * 0.45;
@@ -1228,8 +1289,12 @@ document.addEventListener("pointermove", onPoint);
 document.addEventListener("pointerdown", onPoint);
 
 (function catLoop(){
-  lookCur.x += (look.x - lookCur.x) * 0.14;
-  lookCur.y += (look.y - lookCur.y) * 0.14;
+  const nowT = performance.now();
+  if (currentStage === "lockStage"){
+    if (!catSleep && nowT - lastAct > 7000){ catSleep = true; catEl.classList.add("sleep"); }   // falls asleep if nobody touches it
+  } else if (catSleep) wake();
+  lookCur.x += ((catSleep ? 0 : look.x) - lookCur.x) * 0.14;
+  lookCur.y += ((catSleep ? 0.9 : look.y) - lookCur.y) * 0.14;
   const px = lookCur.x * 3.8, py = lookCur.y * 3.4;
   const tf = `translate(${px.toFixed(2)} ${py.toFixed(2)})`;
   pupL.setAttribute("transform", tf); pupR.setAttribute("transform", tf);
@@ -1237,10 +1302,12 @@ document.addEventListener("pointerdown", onPoint);
   requestAnimationFrame(catLoop);
 })();
 
-let sayT = null;
 catEl.addEventListener("click", () => {
-  catEl.classList.remove("hop"); void catEl.offsetWidth; catEl.classList.add("hop");
-  catSay.classList.add("on"); clearTimeout(sayT); sayT = setTimeout(() => catSay.classList.remove("on"), 1100);
+  if (currentStage === "lockStage"){
+    catAnim("shake"); catTalk(LOCK_LINES[lineIx++ % LOCK_LINES.length], 1500);
+  } else {
+    catAnim("hop"); catTalk("meow~", 1100);
+  }
   if (navigator.vibrate) navigator.vibrate(25);
 });
 </script>
