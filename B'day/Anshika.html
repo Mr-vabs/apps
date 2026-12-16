@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Happy Birthday Anshika</title>
+<meta name="description" content="A little birthday surprise made with love for Anshika. Open the page on 4 January for the celebration!">
+<link rel="canonical" href="https://mr-vabs.github.io/apps/B%27day/Anshika.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Birthday Surprise">
+<meta property="og:title" content="A little surprise for Anshika 🎂">
+<meta property="og:description" content="A tiny cat, a birthday wish and a surprise waiting to be opened. Made with love by Vaibhav.">
+<meta property="og:url" content="https://mr-vabs.github.io/apps/B%27day/Anshika.html">
+<meta property="og:image" content="https://mr-vabs.github.io/apps/assets/og-anshika.jpg">
+<meta property="og:image:secure_url" content="https://mr-vabs.github.io/apps/assets/og-anshika.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A little surprise for Anshika 🎂">
+<meta name="twitter:description" content="A tiny cat, a birthday wish and a surprise waiting to be opened.">
+<meta name="twitter:image" content="https://mr-vabs.github.io/apps/assets/og-anshika.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <!--
@@ -329,6 +345,23 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
 .zzz.z3{animation-delay:1.8s!important;left:14px;font-size:17px}
 @keyframes zz{0%{opacity:0;transform:translate(0,12px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(-8px,-26px) scale(1.15)}}
 
+
+/* ===== Gift-box reveal ===== */
+.gift-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px auto 8px;transform:translateZ(28px)}
+.gift-wrap p{font-size:13px;color:var(--muted);font-weight:700}
+.gift-box{position:relative;width:116px;height:104px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 12px 12px rgba(190,24,93,.2));transition:transform .25s}
+.gift-box:active{transform:scale(.94)}
+.gift-base{position:absolute;left:15px;bottom:4px;width:86px;height:62px;border-radius:10px 10px 14px 14px;background:linear-gradient(135deg,#fb7185,#e11d48);border:3px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:42px;box-shadow:inset 0 -8px 0 rgba(136,19,55,.12)}
+.gift-base:after{content:"";position:absolute;left:35px;top:0;width:12px;height:100%;background:#fde68a}
+.gift-lid{position:absolute;z-index:2;left:8px;top:24px;width:100px;height:22px;border-radius:8px;background:linear-gradient(135deg,#fda4af,#e11d48);border:3px solid rgba(255,255,255,.9);transform-origin:12% 90%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.gift-lid:before{content:"";position:absolute;left:41px;top:-16px;width:18px;height:18px;border:6px solid #fbbf24;border-radius:50% 50% 4px 50%;transform:rotate(25deg)}
+.gift-lid:after{content:"";position:absolute;left:52px;top:-16px;width:18px;height:18px;border:6px solid #fbbf24;border-radius:50% 50% 50% 4px;transform:rotate(-25deg)}
+.gift-box.opened .gift-lid{transform:translate(-24px,-38px) rotate(-28deg)}
+.gift-box.opened{animation:giftPop .55s ease-out}
+@keyframes giftPop{0%,100%{transform:scale(1)}45%{transform:scale(1.12)}}
+.gift-hint{min-height:18px}
+#giftContinue{display:none;margin-top:6px}
+@media(max-height:700px){.gift-wrap{margin:4px auto}.gift-box{transform:scale(.84);margin:-7px 0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -390,8 +423,8 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
 <section class="stage" id="lockStage">
   <div class="lock-shell tilt-card">
     <div class="badge-row">
-      <span class="pill"><span class="dot"></span> 04 JAN &bull; IST LOCK</span>
-      <span class="pill gold">★ JAZBAAT SE</span>
+      <span class="pill"><span class="dot"></span> 04 JAN &bull; IST ∆</span>
+      <span class="pill gold">★ Crime & Chai 😂☕</span>
     </div>
     <h1>Not Yet,<br><span class="nm">Anshika</span>!</h1>
     <p class="sub">Unlocks automatically on <strong>4 January at 12:00 AM IST</strong>.</p>
@@ -439,9 +472,16 @@ footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0
     </div>
     <h1>Happy<br>Birthday</h1>
     <p class="name nm"></p>
-    <p class="sub">Opening your birthday cards...</p>
+    <p class="sub" id="partySub">The birthday cat brought you a little something!</p>
+    <div class="gift-wrap">
+      <p>🎀 A tiny gift for you 🎀</p>
+      <button class="gift-box" id="giftBox" type="button" aria-label="Open Anshika's birthday gift">
+        <span class="gift-lid" aria-hidden="true"></span><span class="gift-base" aria-hidden="true">🐱</span>
+      </button>
+      <p class="gift-hint" id="giftHint" aria-live="polite">Tap the gift to open it ✨</p>
+    </div>
     <div class="auto-progress"><i id="autoFill"></i></div>
-    <button class="cta" id="readBtn">Open Cards Now &rarr;</button>
+    <button class="cta" id="giftContinue">Open birthday cards &rarr;</button>
   </div>
 </section>
 
@@ -622,6 +662,29 @@ function checkLock() {
 const song = $("#song"), musicBtn = $("#music");
 song.src = CONFIG.song; song.volume = .45;
 let musicVol = .45, useSynth = false, synthOn = false, sCtx = null, sGain = null, sTimer = null;
+// A tiny synthesized meow: no external audio file or autoplay permission required.
+let meowCtx = null;
+function playMeow(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    if (!meowCtx) meowCtx = new AC();
+    if (meowCtx.state === "suspended") meowCtx.resume();
+    const t = meowCtx.currentTime + .015;
+    const master = meowCtx.createGain();
+    const filter = meowCtx.createBiquadFilter();
+    filter.type = "lowpass"; filter.frequency.setValueAtTime(2100, t); filter.frequency.exponentialRampToValueAtTime(950, t + .42);
+    master.gain.setValueAtTime(.0001, t); master.gain.linearRampToValueAtTime(.16, t + .035);
+    master.gain.setValueAtTime(.12, t + .18); master.gain.exponentialRampToValueAtTime(.0001, t + .52);
+    filter.connect(master); master.connect(meowCtx.destination);
+    [["sine",1],["triangle",.22]].forEach(([type, volume]) => {
+      const osc = meowCtx.createOscillator(), gain = meowCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(690, t); osc.frequency.exponentialRampToValueAtTime(980, t + .13); osc.frequency.exponentialRampToValueAtTime(430, t + .5);
+      gain.gain.value = volume; osc.connect(gain); gain.connect(filter); osc.start(t); osc.stop(t + .54);
+    });
+    setTimeout(() => { try { master.disconnect(); filter.disconnect(); } catch(e){} }, 700);
+  } catch(e) { /* Sound is an enhancement; the interaction still works without Web Audio. */ }
+}
 song.addEventListener("error", () => { useSynth = true; console.warn("Song file not found, using built-in melody:", CONFIG.song); });
 
 /* Built-in fallback: music-box "Happy Birthday" (traditional tune) via WebAudio */
@@ -1148,20 +1211,45 @@ function blowOut(){
     fadeTo(.9); if (navigator.vibrate) navigator.vibrate([60,40,120]);
     setTimeout(() => {
       show("party");
+      $("#giftBox").classList.remove("opened");
+      $("#giftContinue").style.display = "none";
+      $("#giftHint").textContent = "Tap the gift to open it ✨";
+      $("#partySub").textContent = "The birthday cat brought you a little something!";
       let pct = 0;
       $("#autoFill").style.width = "0%";
       clearInterval(autoCardTimer);
       autoCardTimer = setInterval(() => {
-        pct += 3.5;
+        pct += 1.25;
         $("#autoFill").style.width = Math.min(pct, 100) + "%";
         if (pct >= 100) openCardsSequence();
-      }, 95);
+      }, 120);
     }, 1100);
   }, 1200);
 }
 $("#cakeHitZone").onclick = blowOut;
 $("#cakeHitZone").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); blowOut(); } };
 $("#tapBtn").onclick = blowOut;
+
+$("#giftBox").onclick = () => {
+  if ($("#giftBox").classList.contains("opened")) return;
+  $("#giftBox").classList.add("opened");
+  $("#giftHint").textContent = "Surprise! A big birthday hug from the little cat 💗";
+  $("#partySub").textContent = "Happy Birthday, " + CONFIG.name + "!";
+  $("#giftContinue").style.display = "inline-flex";
+  catAnim("hop"); catTalk("For you! 💝", 1700); playMeow();
+  burst(W / 2, H * .38, reduce ? 28 : 90);
+  if (!reduce) { rain(45); launchBalloons(7); }
+  if (navigator.vibrate) navigator.vibrate([35,25,65]);
+  clearInterval(autoCardTimer);
+  let pct = 0;
+  $("#autoFill").style.width = "0%";
+  autoCardTimer = setInterval(() => {
+    pct += 2;
+    $("#autoFill").style.width = Math.min(pct, 100) + "%";
+    if (pct >= 100) openCardsSequence();
+  }, 120);
+};
+$("#giftContinue").onclick = openCardsSequence;
 
 $("#micBtn").onclick = async () => {
   const hint = $("#hint");
@@ -1218,7 +1306,7 @@ function typeText(el, text, done){
   $("#card1").onclick = finish;
 }
 
-$("#readBtn").onclick = openCardsSequence;
+// The gift reveal now owns the card hand-off; no legacy readBtn is present.
 
 $("#nextBtn").onclick = () => {
   clearInterval(typing);
@@ -1308,6 +1396,7 @@ catEl.addEventListener("click", () => {
   } else {
     catAnim("hop"); catTalk("meow~", 1100);
   }
+  playMeow();
   if (navigator.vibrate) navigator.vibrate(25);
 });
 </script>
