@@ -18,7 +18,7 @@ Go through listed links for deployment,
 
 <hr>
 
-- [Anshika](https://mr-vabs.github.io/apps/B'day/Anshika.html
+- [Anshika](https://mr-vabs.github.io/apps/B'day/Anshika.html)
 - [Annu](https://mr-vabs.github.io/apps/B'day/Annu.html)
 - [Aastha](https://mr-vabs.github.io/apps/B'day/Aastha.html)
 - [Aastha v2026](https://mr-vabs.github.io/apps/B'day/Aastha_2026.html)
